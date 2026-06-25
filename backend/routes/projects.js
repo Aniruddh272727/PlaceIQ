@@ -1,0 +1,10 @@
+const express = require('express');
+const r = express.Router();
+const { protect } = require('../middleware/auth');
+const c = require('../controllers/mainController');
+r.use(protect);
+r.get('/',      c.getProjects);
+r.post('/',     c.createProject);
+r.put('/:id',   c.updateProject);
+r.delete('/:id',c.deleteProject);
+module.exports = r;

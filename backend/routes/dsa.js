@@ -1,0 +1,12 @@
+const express = require('express');
+const r = express.Router();
+const { protect } = require('../middleware/auth');
+const c = require('../controllers/dsaController');
+r.use(protect);
+r.get('/stats',   c.getStats);
+r.post('/bulk',   c.bulkUpdate);
+r.get('/',        c.getAll);
+r.post('/',       c.create);
+r.put('/:id',     c.update);
+r.delete('/:id',  c.remove);
+module.exports = r;
